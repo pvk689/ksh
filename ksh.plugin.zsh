@@ -59,11 +59,15 @@ function _ksh_list_hosts() {
             if (aliases != "") {
                 if (hostname == "") hostname = "N/A"
                 if (region == "") region = "unknown"
-                printf "%-60s %-30s %s\n", aliases, hostname, region
+                if (public_ip == "") public_ip = "N/A"
+                printf "%-60s %-30s %-16s %s\n", aliases, hostname, region, public_ip
             }
         }
         /^\s*# Region:/ {
             pending_region = $3
+        }
+        /^\s*# PublicIP:/ {
+            pending_public_ip = $3
         }
         tolower($1) == "host" {
             print_entry()
@@ -71,6 +75,8 @@ function _ksh_list_hosts() {
             hostname = ""
             region = pending_region
             pending_region = "unknown"
+            public_ip = pending_public_ip
+            pending_public_ip = ""
             for (i=2; i<=NF; i++) {
                 if ($i != "*") aliases = (aliases ? aliases " " : "") $i
             }
@@ -166,7 +172,7 @@ function ksh() {
     if [[ -n "$selected_line" ]]; then
         local host_alias
         local host_region
-        # Parse output from _ksh_list_hosts: alias hostname region
+        # Parse output from _ksh_list_hosts: alias hostname region public_ip
         host_alias=$(echo "$selected_line" | awk '{print $1}')
         host_region=$(echo "$selected_line" | awk '{print $3}')
 

@@ -44,6 +44,7 @@ class SSHConfigGenerator:
 
         entry = [
             f"# Region: {region}",
+            f"# PublicIP: {instance.public_ip or 'N/A'}",
             f"Host {alias}",
             f"    HostName {hostname}",
             f"    User {self.config.user}",
