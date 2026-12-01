@@ -27,7 +27,7 @@
 ### Plugin Installation
 1. Clone the repository into your Oh My Zsh plugins directory:
    ```bash
-   git clone https://github.com/phankhanhpvk/ksh.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/ksh
+   git clone https://github.com/pvk689/ksh.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/ksh
    ```
 
 2. Add `ksh` to the plugins list in `~/.zshrc`:
