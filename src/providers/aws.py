@@ -27,7 +27,11 @@ class AWSProvider(CloudProvider):
         try:
             ec2 = boto3.client("ec2", config=self.boto_config)
             response = ec2.describe_regions()
-            return [r["RegionName"] for r in response.get("Regions", [])]
+            return [
+                name
+                for r in response.get("Regions", [])
+                if (name := r.get("RegionName"))
+            ]
         except (ClientError, BotoCoreError) as e:
             logger.error(f"Failed to fetch regions: {e}")
             return []
@@ -47,9 +51,9 @@ class AWSProvider(CloudProvider):
                     for inst in reservation.get("Instances", []):
                         name_tag: str | None = next(
                             (
-                                t["Value"]
+                                t.get("Value")
                                 for t in inst.get("Tags", [])
-                                if t["Key"] == "Name"
+                                if t.get("Key") == "Name"
                             ),
                             None,
                         )
